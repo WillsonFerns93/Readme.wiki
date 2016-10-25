@@ -82,8 +82,7 @@
     defining the source code encoding at the top of a Python source
     file:
 
-   ###  1. With interpreter binary and using Emacs style file encoding
-       comment:
+   1. With interpreter binary and using Emacs style file encoding comment:
 
           #!/usr/bin/python
           # -*- coding: latin-1 -*-
@@ -100,13 +99,13 @@
           import os, sys
           ...
 
-    ### 2. Without interpreter line, using plain text:
+    2. Without interpreter line, using plain text:
 
           # This Python file uses the following encoding: utf-8
           import os, sys
           ...
 
-    ### 3. Text editors might have different ways of defining the file's
+    3. Text editors might have different ways of defining the file's
        encoding, e.g.
 
           #!/usr/local/bin/python
@@ -114,14 +113,14 @@
           import os, sys
           ...
 
-    ### 4. Without encoding comment, Python's parser will assume ASCII
+    4. Without encoding comment, Python's parser will assume ASCII
        text:
 
           #!/usr/local/bin/python
           import os, sys
           ...
 
-    ### 5. Encoding comments which don't work:
+    5. Encoding comments which don't work:
 
        Missing "coding:" prefix:
 
