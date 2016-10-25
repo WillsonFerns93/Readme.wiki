@@ -82,7 +82,8 @@
     defining the source code encoding at the top of a Python source
     file:
 
-   1. With interpreter binary and using Emacs style file encoding comment:
+    1. With interpreter binary and using Emacs style file encoding
+       comment:
 
           #!/usr/bin/python
           # -*- coding: latin-1 -*-
@@ -143,6 +144,7 @@
           # -*- coding: utf-42 -*-
           import os, sys
           ...
+
 
 ## Concepts
 
