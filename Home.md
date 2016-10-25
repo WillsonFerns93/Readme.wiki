@@ -1,13 +1,14 @@
 # PEP 263 -- Defining Python Source Code Encodings
-PEP: 	263
-Title: 	Defining Python Source Code Encodings
-Author: 	Marc-André Lemburg <mal at lemburg.com>, Martin von Löwis <martin at v.loewis.de>
-Status: 	Final
-Type: 	Standards Track
-Created: 	06-Jun-2001
-Python-Version: 	2.3
-Post-History: 	
-Abstract
+* PEP         : 	263
+* Title       : 	Defining Python Source Code Encodings
+* Author      : 	Marc-André Lemburg <mal at lemburg.com>, Martin von Löwis <martin at v.loewis.de>
+* Status      : 	Final
+* Type        : 	Standards Track
+* Created     : 	06-Jun-2001
+* Python-Version: 	2.3
+* Post-History: 	
+
+## ## Abstract
 
     This PEP proposes to introduce a syntax to declare the encoding of
     a Python source file. The encoding information is then used by the
