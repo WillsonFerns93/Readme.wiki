@@ -8,7 +8,7 @@
 * Python-Version: 	2.3
 * Post-History: 	
 
-## ## Abstract
+## Abstract
 
     This PEP proposes to introduce a syntax to declare the encoding of
     a Python source file. The encoding information is then used by the
@@ -17,7 +17,7 @@
     the source code and makes it possible to write Unicode literals
     using e.g. UTF-8 directly in an Unicode aware editor.
 
-Problem
+## Problem
 
     In Python 2.1, Unicode literals can only be written using the
     Latin-1 based encoding "unicode-escape". This makes the
@@ -27,7 +27,7 @@ Problem
     favorite encoding, but are bound to the "unicode-escape" encoding
     for Unicode literals.
 
-Proposed Solution
+## Proposed Solution
 
     I propose to make the Python source code encoding both visible and
     changeable on a per-source file basis by using a special comment
@@ -37,7 +37,7 @@ Proposed Solution
     concept changes are necessary with respect to the handling of
     Python source code data.
 
-Defining the Encoding
+## Defining the Encoding
 
     Python will default to ASCII as standard encoding if no other
     encoding hints are given.
@@ -76,13 +76,13 @@ Defining the Encoding
     magic encoding comment, the only allowed encoding for the comment
     is 'utf-8'.  Any other encoding will cause an error.
 
-Examples
+## Examples
 
     These are some examples to clarify the different styles for
     defining the source code encoding at the top of a Python source
     file:
 
-    1. With interpreter binary and using Emacs style file encoding
+   ###  1. With interpreter binary and using Emacs style file encoding
        comment:
 
           #!/usr/bin/python
@@ -100,13 +100,13 @@ Examples
           import os, sys
           ...
 
-    2. Without interpreter line, using plain text:
+    ### 2. Without interpreter line, using plain text:
 
           # This Python file uses the following encoding: utf-8
           import os, sys
           ...
 
-    3. Text editors might have different ways of defining the file's
+    ### 3. Text editors might have different ways of defining the file's
        encoding, e.g.
 
           #!/usr/local/bin/python
@@ -114,14 +114,14 @@ Examples
           import os, sys
           ...
 
-    4. Without encoding comment, Python's parser will assume ASCII
+    ### 4. Without encoding comment, Python's parser will assume ASCII
        text:
 
           #!/usr/local/bin/python
           import os, sys
           ...
 
-    5. Encoding comments which don't work:
+    ### 5. Encoding comments which don't work:
 
        Missing "coding:" prefix:
 
@@ -145,12 +145,12 @@ Examples
           import os, sys
           ...
 
-Concepts
+## Concepts
 
     The PEP is based on the following concepts which would have to be
     implemented to enable usage of such a magic comment:
 
-    1. The complete Python source file should use a single encoding.
+    ### 1. The complete Python source file should use a single encoding.
        Embedding of differently encoded data is not allowed and will
        result in a decoding error during compilation of the Python
        source code.
@@ -163,13 +163,13 @@ Concepts
        e.g. UTF-16. The reason for this is to keep the encoding
        detection algorithm in the tokenizer simple.
 
-    2. Handling of escape sequences should continue to work as it does 
+    ### 2. Handling of escape sequences should continue to work as it does 
        now, but with all possible source code encodings, that is
        standard string literals (both 8-bit and Unicode) are subject to 
        escape sequence expansion while raw string literals only expand
        a very small subset of escape sequences.
 
-    3. Python's tokenizer/compiler combo will need to be updated to
+    ### 3. Python's tokenizer/compiler combo will need to be updated to
        work as follows:
 
        1. read the file
@@ -189,7 +189,7 @@ Concepts
        subset of the encoding, and thus need no further conversion
        after step 4.
 
-Implementation
+## Implementation
 
     For backwards-compatibility with existing code which currently
     uses non-ASCII in string literals without declaring an encoding,
@@ -217,7 +217,7 @@ Implementation
     SUZUKI Hisao is working on a patch; see [2] for details. A patch
     implementing only phase 1 is available at [1].
 
-Phases
+## Phases
 
     Implementation of steps 1 and 2 above were completed in 2.3,
     except for changing the default encoding to "ascii".
@@ -225,20 +225,20 @@ Phases
     The default encoding was set to "ascii" in version 2.5.
    
 
-Scope
+## Scope
 
     This PEP intends to provide an upgrade path from the current
     (more-or-less) undefined source code encoding situation to a more
     robust and portable definition.
 
-References
+## References
 
     [1] Phase 1 implementation:
         http://python.org/sf/526840
     [2] Phase 2 implementation:
         http://python.org/sf/534304
 
-History
+## History
 
     1.10 and above: see CVS history
     1.8: Added '.' to the coding RE.
@@ -250,9 +250,9 @@ History
          UTF-8 BOM mark detection, Emacs style magic comment,
          two phase approach to the implementation
 
-Copyright
+### Copyright
 
     This document has been placed in the public domain.
 
 
-Source: https://github.com/python/peps/blob/master/pep-0263.txt 
+### Source: [https://github.com/python/peps/blob/master/pep-0263.txt](https://github.com/python/peps/blob/master/pep-0263.txt) 
